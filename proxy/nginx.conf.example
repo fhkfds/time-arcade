@@ -1,0 +1,25 @@
+server {
+    listen 80;
+    server_name games.example.com;
+
+    # 已配置证书后，建议把 HTTP 跳转到 HTTPS。
+    location / {
+        proxy_pass http://127.0.0.1:8090;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # 保留 ROM 大文件的分段请求，拖动进度和加载大型游戏会更稳定。
+        proxy_set_header Range $http_range;
+        proxy_set_header If-Range $http_if_range;
+        proxy_request_buffering off;
+        proxy_buffering off;
+
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}

@@ -1,0 +1,22 @@
+services:
+  time-arcade:
+    build: .
+    image: time-arcade:local
+    container_name: time-arcade
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    environment:
+      TZ: "Asia/Shanghai"
+      BRAND_NAME: "时光游戏厅"
+      EJS_DATA_PATH: "https://cdn.emulatorjs.org/stable/data/"
+      ENABLE_CROSS_ORIGIN_ISOLATION: "false"
+      MAX_USERS: "100"
+    volumes:
+      - ./library:/app/library:ro
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

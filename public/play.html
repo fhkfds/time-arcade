@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090b13">
+    <title>正在游玩 · 时光游戏厅</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=20260625-7">
+  </head>
+  <body class="player-page">
+    <header class="player-header">
+      <a class="back-link" href="/">← 返回游戏库</a>
+      <div class="player-heading"><span id="playerPlatform">准备中</span><strong id="playerTitle">加载游戏</strong></div>
+      <div class="player-actions">
+        <button class="player-help" id="gameSettingsButton" type="button" disabled aria-expanded="false">游戏设置</button>
+        <button class="player-help" id="screenSizeButton" type="button">画面大小</button>
+        <button class="player-help" id="helpButton" type="button">按键说明</button>
+      </div>
+    </header>
+    <main class="player-main">
+      <section class="emulator-shell">
+        <div id="game"></div>
+        <div class="player-loading" id="playerLoading">
+          <div class="loading-logo"><i></i><i></i><i></i><i></i></div>
+          <h1 id="loadingTitle">正在准备模拟器</h1>
+          <p id="loadingText">第一次打开需要下载模拟器核心，请稍候。</p>
+          <div class="loading-bar"><i></i></div>
+        </div>
+        <div class="rom-drop" id="romDrop" hidden>
+          <div class="drop-icon">＋</div>
+          <h1>打开你自己的 ROM</h1>
+          <p>文件只在当前浏览器中读取，不会上传到服务器。</p>
+          <label class="primary-button">选择 ROM<input id="romInput" type="file" hidden></label>
+          <small>支持 NES、SNES、GB、GBC、GBA、N64、NDS、MD、PS、PSP 等格式</small>
+        </div>
+        <div class="player-error" id="playerError" hidden>
+          <span>!</span><h1>游戏没有成功启动</h1><p id="errorText"></p><a class="secondary-button" href="/">返回游戏库</a>
+        </div>
+        <div class="external-game-tools">
+          <button id="saveManagerButton" type="button" disabled aria-expanded="false" aria-controls="saveManagerPanel" title="存档管理">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Zm3 0v6h8V3M8 21v-8h8v8"/></svg><span>存档</span>
+          </button>
+        </div>
+        <section class="save-manager-panel" id="saveManagerPanel" hidden>
+          <header><div><span class="kicker">SAVE MANAGER</span><h2>存档管理</h2></div><button id="closeSaveManager" type="button" aria-label="关闭">×</button></header>
+          <div class="save-manager-toolbar">
+            <label class="import-state-button">↥ 导入存档<input id="stateImportInput" type="file" accept=".state,.sav" hidden></label>
+            <label class="auto-state-toggle"><input id="showAutoStates" type="checkbox" checked><span></span>显示自动存档</label>
+          </div>
+          <div class="save-slot-list" id="saveSlotList"></div>
+          <div class="save-manager-empty" id="saveManagerEmpty"><span>▣</span><strong>还没有进度快照</strong><p>点击下方按钮，进度会直接保存在服务器中。</p></div>
+          <div class="save-manager-actions">
+            <button class="save-now-button" id="saveNowButton" type="button"><span>▣</span><div><strong id="saveNowTitle">保存为槽位 1</strong><small>按保存顺序自动编号</small></div></button>
+          </div>
+          <p class="save-manager-footnote" id="saveManagerFootnote">游戏开始后每 60 秒生成一份自动存档。</p>
+        </section>
+        <div class="save-toast" id="saveToast" hidden></div>
+      </section>
+      <aside class="player-sidebar">
+        <span class="kicker">当前游戏</span>
+        <h2 id="sideTitle">正在加载…</h2>
+        <p id="sideDescription">游戏资料加载后会显示在这里。</p>
+        <dl><div><dt>平台</dt><dd id="sidePlatform">—</dd></div><div><dt>语言</dt><dd id="sideLanguage">—</dd></div><div><dt>玩家</dt><dd id="sidePlayers">—</dd></div></dl>
+        <div class="cloud-status" id="cloudStatus"><i></i><div><strong>正在检查账号</strong><p>登录后可使用独立云存档</p></div></div>
+        <div class="tip-box"><strong>小提示</strong><p>模拟器每 30 秒自动同步一次游戏内存档，也会保留手动导出功能。</p></div>
+      </aside>
+    </main>
+    <div class="game-settings-overlay" id="gameSettingsOverlay" hidden>
+      <section class="game-settings-modal" role="dialog" aria-modal="true" aria-labelledby="gameSettingsTitle">
+        <header>
+          <div><span class="kicker">GAME SETTINGS</span><h2 id="gameSettingsTitle">游戏设置</h2><p>画面、速度、输入与模拟器核心选项</p></div>
+          <button id="closeGameSettings" type="button" aria-label="关闭游戏设置">×</button>
+        </header>
+        <div class="game-settings-host" id="gameSettingsHost"></div>
+      </section>
+    </div>
+    <dialog id="helpDialog">
+      <button class="dialog-close" id="closeHelp" type="button">×</button>
+      <span class="kicker">默认操作</span><h2>键盘与手柄</h2>
+      <div class="key-grid"><div><kbd>方向键</kbd><span>移动</span></div><div><kbd>Z / X</kbd><span>A / B</span></div><div><kbd>A / S</kbd><span>X / Y</span></div><div><kbd>Enter</kbd><span>开始</span></div><div><kbd>Shift</kbd><span>选择</span></div><div><kbd>Esc</kbd><span>菜单</span></div></div>
+      <p>具体按键可通过页面右上角的「游戏设置」修改。</p>
+    </dialog>
+    <dialog id="screenSizeDialog" class="screen-size-dialog">
+      <button class="dialog-close" id="closeScreenSize" type="button">×</button>
+      <span class="kicker">显示设置</span><h2>调整游戏画面大小</h2>
+      <div class="screen-size-readout"><span>当前大小</span><strong id="screenSizeValue">78%</strong></div>
+      <input id="screenSizeRange" class="screen-size-range" type="range" min="45" max="100" step="1" value="78" aria-label="游戏画面大小">
+      <div class="screen-size-presets">
+        <button type="button" data-screen-size="60">小</button>
+        <button type="button" data-screen-size="78">舒适</button>
+        <button type="button" data-screen-size="90">大</button>
+        <button type="button" data-screen-size="100">铺满</button>
+      </div>
+      <p>这里只调整网页中的显示区域；使用模拟器的全屏按钮时仍会铺满屏幕。</p>
+    </dialog>
+    <script type="module" src="/player.js?v=20260625-3"></script>
+  </body>
+</html>

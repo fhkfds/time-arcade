@@ -1,0 +1,20 @@
+{
+  "site": {
+    "brandName": "时光游戏厅",
+    "tagline": "把旧日快乐装进浏览器"
+  },
+  "games": [
+    {
+      "id": "neon-tiles",
+      "title": "霓虹方块：自制演示",
+      "file": "neon-tiles.nes",
+      "platform": "nes",
+      "description": "为本站制作的开源 NES 画面演示，用来验证模拟器、键盘、全屏与反向代理是否正常。",
+      "year": "2026",
+      "players": "1",
+      "language": "无文字",
+      "tags": ["演示", "自制", "像素"],
+      "featured": true
+    }
+  ]
+}

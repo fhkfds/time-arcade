@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15142e"/><stop offset="1" stop-color="#52258f"/></linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55e8df"/><stop offset=".52" stop-color="#8a62ff"/><stop offset="1" stop-color="#ff5b97"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#b)"/>
+  <path d="M0 390 220 170l110 110L530 80l270 270v150H0Z" fill="#211c49" opacity=".8"/>
+  <g filter="url(#glow)" fill="none" stroke="url(#n)" stroke-width="13">
+    <rect x="130" y="95" width="115" height="115" transform="rotate(15 187 152)"/>
+    <rect x="330" y="105" width="150" height="150" transform="rotate(45 405 180)"/>
+    <rect x="575" y="110" width="90" height="90" transform="rotate(-18 620 155)"/>
+  </g>
+  <text x="60" y="370" fill="#fff" font-family="system-ui,sans-serif" font-size="64" font-weight="900" letter-spacing="5">NEON TILES</text>
+  <text x="64" y="415" fill="#bdb4e8" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="8">HOMEBREW DEMO · 2026</text>
+  <rect x="60" y="455" width="180" height="8" fill="#55e8df"/><rect x="240" y="455" width="80" height="8" fill="#8a62ff"/><rect x="320" y="455" width="45" height="8" fill="#ff5b97"/>
+</svg>

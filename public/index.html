@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="自托管的经典游戏在线游玩平台">
+    <meta name="theme-color" content="#6d3df5">
+    <title>时光游戏厅</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=20260625-7">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="brandName">时光游戏厅</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#games">游戏列表</a>
+          <a href="#platforms">游戏类型</a>
+          <button class="nav-button" id="favoriteFilter" type="button">♡ 我的收藏</button>
+          <a data-local-rom-link href="/play.html?local=1">我的 ROM</a>
+          <a id="adminLink" href="/admin.html" hidden>管理后台</a>
+          <a class="account-link" id="accountLink" href="/account.html">我的账号</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换深色模式">◐</button>
+          <button class="menu-button" id="menuToggle" type="button" aria-label="展开导航">菜单</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">SELF-HOSTED RETRO ARCADE</span>
+          <h1>打开浏览器，<br><em>回到快乐存档点。</em></h1>
+          <p id="tagline">把旧日快乐装进浏览器。支持电脑、手机、手柄与本地存档。</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#games">开始选游戏 <span>→</span></a>
+            <a class="secondary-button" data-local-rom-link href="/play.html?local=1">打开本地 ROM</a>
+          </div>
+          <div class="hero-stats" aria-label="游戏库统计">
+            <div><strong id="gameCount">0</strong><span>款游戏</span></div>
+            <div><strong id="platformCount">0</strong><span>个平台</span></div>
+            <div><strong>0</strong><span>广告</span></div>
+          </div>
+        </div>
+        <div class="hero-console" aria-hidden="true">
+          <div class="console-glow"></div>
+          <div class="console-body">
+            <div class="console-screen">
+              <div class="pixel-sun"></div>
+              <div class="pixel-cloud cloud-one"></div>
+              <div class="pixel-cloud cloud-two"></div>
+              <div class="pixel-ground"></div>
+              <div class="pixel-character"><i></i><b></b></div>
+              <span>PRESS START</span>
+            </div>
+            <div class="console-controls">
+              <div class="dpad"><i></i><b></b></div>
+              <div class="speaker"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ab"><button>A</button><button>B</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="platform-section content-shell" id="platforms">
+        <div class="section-heading">
+          <div><span class="kicker">选择主机</span><h2>从哪一段回忆开始？</h2></div>
+          <p>自动识别 ROM 文件类型，点一下即可筛选。</p>
+        </div>
+        <div class="platform-grid" id="platformGrid" aria-label="平台筛选"></div>
+      </section>
+
+      <section class="library-section" id="games">
+        <div class="content-shell">
+          <div class="library-toolbar">
+            <div>
+              <span class="kicker">游戏仓库</span>
+              <h2 id="libraryTitle">全部游戏</h2>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="搜索游戏、平台或标签…" autocomplete="off">
+            </label>
+          </div>
+          <div class="filter-row">
+            <button class="chip active" data-filter="all" type="button">全部</button>
+            <button class="chip" data-filter="featured" type="button">精选</button>
+            <button class="chip" data-filter="favorites" type="button">我的收藏</button>
+            <span id="resultCount">0 个结果</span>
+          </div>
+          <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span>◫</span><h3>这里还没有游戏</h3>
+            <p>把 ROM 放入 <code>library/roms</code> 后刷新页面即可。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section content-shell">
+        <div class="how-card">
+          <div class="how-copy"><span class="kicker">私人游戏库</span><h2>游戏库归你，存档也归你。</h2><p>只有管理员开设的账号才能进入游戏，每位玩家拥有完全独立的服务器存档。</p></div>
+          <ol>
+            <li><span>01</span><div><strong>放入文件</strong><p>ROM 放进 library/roms</p></div></li>
+            <li><span>02</span><div><strong>补充资料</strong><p>可选：编辑 games.json</p></div></li>
+            <li><span>03</span><div><strong>刷新开玩</strong><p>自动识别并显示</p></div></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="content-shell footer-inner">
+        <div><strong>时光游戏厅</strong><p>仅使用你合法拥有或获授权的游戏内容。</p></div>
+        <span>Powered by EmulatorJS · 账号云存档 · Self-hosted with Docker</span>
+      </div>
+    </footer>
+
+    <template id="gameCardTemplate">
+      <article class="game-card">
+        <a class="game-cover-link" href="#">
+          <div class="game-cover"><img alt="" loading="lazy"><span class="platform-badge"></span><span class="play-orb" aria-hidden="true">▶</span></div>
+        </a>
+        <div class="game-info">
+          <div class="game-meta"><span class="game-year"></span><span class="game-size"></span></div>
+          <h3></h3>
+          <p></p>
+          <div class="card-footer"><span class="player-count"></span><button class="favorite-button" type="button" aria-label="收藏游戏">♡</button></div>
+        </div>
+      </article>
+    </template>
+    <script type="module" src="/app.js?v=20260625-2"></script>
+  </body>
+</html>

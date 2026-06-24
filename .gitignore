@@ -1,0 +1,24 @@
+# Local Codex metadata
+.agents/
+.codex/
+
+# Runtime data: accounts, sessions, settings, logs and saves
+data/*
+!data/.gitkeep
+
+# Private game library. Keep only the bundled original demo assets.
+library/roms/*
+!library/roms/.gitkeep
+!library/roms/neon-tiles.nes
+library/covers/*
+!library/covers/neon-tiles.svg
+
+# Local dependencies and generated files
+node_modules/
+npm-debug.log*
+screenshots/
+emulatorjs/
+.env
+.env.*
+*.log
+

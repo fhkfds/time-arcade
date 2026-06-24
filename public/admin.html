@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6d3df5">
+    <title>管理后台 · 时光游戏厅</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=20260625-7">
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="adminBrandName">时光游戏厅</span></a>
+        <nav class="admin-top-nav"><a href="/">游戏库</a><a href="/account.html">我的账号</a><button id="adminLogout" type="button">退出</button></nav>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-hero">
+        <div><span class="eyebrow">OWNER CONTROL CENTER</span><h1>网站管理后台</h1><p>创建玩家账号、管理访问权限，并直接调整网站设置。</p></div>
+        <div class="admin-summary"><article><strong id="totalUsers">0</strong><span>全部账号</span></article><article><strong id="activeUsers">0</strong><span>正常使用</span></article><article><strong>1</strong><span>管理员</span></article></div>
+      </section>
+
+      <div class="admin-grid">
+        <section class="admin-panel create-user-panel">
+          <header><div><span class="kicker">PLAYER ACCOUNTS</span><h2>开设玩家账号</h2></div><span class="role-pill player">普通玩家</span></header>
+          <form id="createUserForm" class="admin-form">
+            <label><span>用户名</span><input name="username" minlength="3" maxlength="24" required placeholder="中文、字母或数字" autocomplete="off"></label>
+            <div class="admin-form-row">
+              <label><span>初始密码</span><input name="password" type="password" minlength="8" maxlength="128" required placeholder="至少 8 个字符" autocomplete="new-password"></label>
+              <label><span>确认密码</span><input name="confirmPassword" type="password" minlength="8" maxlength="128" required placeholder="再次输入密码" autocomplete="new-password"></label>
+            </div>
+            <p class="form-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">创建普通玩家账号 <span>→</span></button>
+          </form>
+          <p class="panel-note">新账号只能进入游戏库和使用自己的存档，无法访问本后台。</p>
+        </section>
+
+        <section class="admin-panel settings-panel">
+          <header><div><span class="kicker">SITE SETTINGS</span><h2>网站设置</h2></div><span class="settings-saved" id="settingsSaved" aria-live="polite"></span></header>
+          <form id="settingsForm" class="admin-form">
+            <div class="admin-form-row">
+              <label><span>网站名称</span><input name="brandName" maxlength="40" required></label>
+              <label><span>账号数量上限</span><input name="maxUsers" type="number" min="1" max="10000" required></label>
+            </div>
+            <label><span>首页标语</span><input name="tagline" maxlength="120" required></label>
+            <label><span>模拟器数据地址</span><input name="emulatorDataPath" maxlength="500" required></label>
+            <div class="setting-switches">
+              <label><input name="allowLocalRoms" type="checkbox"><span></span><div><strong>允许登录玩家打开本地 ROM</strong><small>关闭后，玩家只能游玩服务器游戏库</small></div></label>
+              <label><input name="isolation" type="checkbox"><span></span><div><strong>跨域隔离模式</strong><small>自托管 EmulatorJS、PSP 等线程核心时开启</small></div></label>
+            </div>
+            <p class="form-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">保存网站设置</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="admin-panel users-panel">
+        <header><div><span class="kicker">ACCESS CONTROL</span><h2>账号与权限</h2></div><button class="secondary-button compact-button" id="refreshUsers" type="button">刷新</button></header>
+        <div class="admin-user-list" id="adminUserList"></div>
+      </section>
+
+      <section class="admin-panel logs-panel">
+        <header><div><span class="kicker">SYSTEM LOGS</span><h2>系统日志</h2><p>只对管理员可见，同时写入 Docker 标准输出和 NAS 数据目录。</p></div><span class="log-file-label" id="logFileLabel">data/logs/app.log</span></header>
+        <div class="log-toolbar">
+          <label><span>级别</span><select id="logLevel"><option value="all">全部</option><option value="info">信息</option><option value="warn">警告</option><option value="error">错误</option></select></label>
+          <label class="log-search"><span>搜索</span><input id="logQuery" type="search" placeholder="搜索账号、事件或状态码"></label>
+          <label class="log-auto-refresh"><input id="autoRefreshLogs" type="checkbox" checked><span></span><div><strong>自动刷新</strong><small>每 5 秒</small></div></label>
+          <button class="secondary-button compact-button" id="refreshLogs" type="button">立即刷新</button>
+          <button class="log-clear-button" id="clearLogs" type="button">清空日志</button>
+        </div>
+        <div class="log-meta" id="logMeta">正在读取日志…</div>
+        <div class="admin-log-list" id="adminLogList"></div>
+        <div class="admin-log-empty" id="adminLogEmpty" hidden>暂时没有符合条件的日志</div>
+      </section>
+    </main>
+
+    <dialog id="passwordDialog" class="password-dialog">
+      <button class="dialog-close" id="closePasswordDialog" type="button">×</button>
+      <span class="kicker">RESET PASSWORD</span><h2>重置账号密码</h2>
+      <p id="passwordDialogUser">为玩家设置一个新的登录密码。</p>
+      <form id="passwordForm" class="admin-form">
+        <label><span>新密码</span><input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+        <label><span>确认新密码</span><input name="confirmPassword" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+        <p class="form-message" aria-live="polite"></p>
+        <button class="primary-button" type="submit">确认重置</button>
+      </form>
+    </dialog>
+    <div class="admin-toast" id="adminToast" hidden></div>
+    <script type="module" src="/admin.js?v=20260625-3"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "time-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A self-hosted retro game library powered by EmulatorJS.",
+  "type": "module",
+  "scripts": {
+    "prestart": "node scripts/generate-demo-rom.js --if-missing",
+    "start": "node server.js",
+    "demo": "node scripts/generate-demo-rom.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/player.js && node --check public/account.js && node --check public/admin.js && node --check scripts/reset-password.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
