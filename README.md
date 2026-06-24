@@ -6,17 +6,29 @@
 
 ## 立即启动
 
-把整个项目文件夹上传到飞牛 NAS，例如：
+默认 Compose 会直接从 Docker Hub 拉取公开镜像 [`fhkfds/time-arcade:latest`](https://hub.docker.com/r/fhkfds/time-arcade)，NAS 不需要安装 Node.js，也不需要在本地构建镜像。
+
+把 `docker-compose.yml`、`data` 和 `library` 放在同一个目录，例如：
 
 ```text
 /vol1/docker/time-arcade/
+├── docker-compose.yml
+├── data/
+└── library/
+    ├── games.json
+    ├── covers/
+    └── roms/
 ```
 
-在飞牛的 Docker Compose / 项目功能中选择该目录里的 `docker-compose.yml` 并启动。这个 Compose 是免构建版，只会拉取官方 `node:22-alpine` 镜像，然后以只读方式挂载项目目录。
+在飞牛的 Docker Compose / 项目功能中选择该目录里的 `docker-compose.yml` 并启动。Compose 会把 `library` 以只读方式挂载到容器，把 `data` 以可写方式挂载到容器：
+
+- `library` 保存 ROM、封面和游戏资料；
+- `data` 保存管理员、玩家账号、网站设置、日志和全部存档。
 
 也可以在 NAS 终端进入项目目录后执行：
 
-```powershell
+```bash
+docker compose pull
 docker compose up -d
 ```
 
@@ -24,13 +36,24 @@ docker compose up -d
 
 停止服务：
 
-```powershell
+```bash
 docker compose down
 ```
 
-如果你更喜欢构建固定镜像，可以改用：
+### 更新镜像
 
-```powershell
+发布新版本后，在 Compose 目录执行：
+
+```bash
+docker compose pull
+docker compose up -d --force-recreate
+```
+
+更新只替换容器和镜像，不会覆盖宿主机上的 `data` 与 `library`。不要删除这两个目录，也不要随意修改它们的挂载路径。
+
+如果开发者需要从源码本地构建，可以改用：
+
+```bash
 docker compose -f docker-compose.build.yml up -d --build
 ```
 
@@ -81,7 +104,8 @@ data/
 ├── settings.json
 ├── session-secret
 ├── saves/
-└── states/
+├── states/
+└── logs/
 ```
 
 请把整个 `data` 文件夹加入 NAS 的定期备份。不要单独删除 `session-secret`，否则已有账号会被强制退出登录。
