@@ -3,6 +3,8 @@ name: 发布 Docker 镜像
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "v*"
 
@@ -47,3 +49,13 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: 同步 Docker Hub 说明
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ secrets.DOCKERHUB_USERNAME }}/time-arcade
+          short-description: 自托管在线模拟器游戏库，支持账号、云存档和 NAS Docker 部署
+          readme-filepath: ./README.md
+          enable-url-completion: true
